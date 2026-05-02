@@ -1,0 +1,47 @@
+<Window x:Class="KompasParser.UI.Views.LogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Журнал событий"
+        Height="500" Width="900"
+        WindowStartupLocation="CenterOwner"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{md:MaterialDesignFont}">
+    <DockPanel>
+        <md:ColorZone DockPanel.Dock="Top" Mode="PrimaryDark" Padding="12,8">
+            <DockPanel>
+                <TextBlock Text="Журнал событий и COM-ошибок" FontSize="14" FontWeight="Medium"
+                           VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                    <Button Style="{StaticResource MaterialDesignFlatLightButton}"
+                            Click="CopyAll_Click" ToolTip="Скопировать всё в буфер обмена">
+                        <md:PackIcon Kind="ContentCopy" />
+                    </Button>
+                    <Button Style="{StaticResource MaterialDesignFlatLightButton}"
+                            Click="SaveLog_Click" ToolTip="Сохранить в файл">
+                        <md:PackIcon Kind="ContentSave" />
+                    </Button>
+                    <Button Style="{StaticResource MaterialDesignFlatLightButton}"
+                            Click="Clear_Click" ToolTip="Очистить журнал">
+                        <md:PackIcon Kind="DeleteSweep" />
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+        </md:ColorZone>
+
+        <DataGrid x:Name="Grid" AutoGenerateColumns="False"
+                  IsReadOnly="True" CanUserAddRows="False"
+                  GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column"
+                  VirtualizingPanel.IsVirtualizing="True"
+                  VirtualizingPanel.VirtualizationMode="Recycling">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Время" Binding="{Binding Timestamp, StringFormat=HH:mm:ss}" Width="90" />
+                <DataGridTextColumn Header="Уровень" Binding="{Binding Level}" Width="80" />
+                <DataGridTextColumn Header="Сообщение" Binding="{Binding Message}" Width="*" />
+                <DataGridTextColumn Header="Исключение" Binding="{Binding Exception}" Width="2*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

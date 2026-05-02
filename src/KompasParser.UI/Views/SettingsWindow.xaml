@@ -1,0 +1,72 @@
+<Window x:Class="KompasParser.UI.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Настройки"
+        Height="420" Width="640"
+        WindowStartupLocation="CenterOwner"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{md:MaterialDesignFont}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Параметры приложения" FontSize="18" FontWeight="Medium" Margin="0,0,0,12" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="JsonPathBox"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         md:HintAssist.Hint="Путь по умолчанию для JSON" />
+                <Button Grid.Column="1" Margin="8,0,0,0"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        Click="BrowseJson_Click">Обзор...</Button>
+            </Grid>
+
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="ExcelPathBox"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         md:HintAssist.Hint="Путь по умолчанию для Excel" />
+                <Button Grid.Column="1" Margin="8,0,0,0"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        Click="BrowseExcel_Click">Обзор...</Button>
+            </Grid>
+
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="KompasExeBox"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         md:HintAssist.Hint="Путь к KOMPAS.exe (опционально)" />
+                <Button Grid.Column="1" Margin="8,0,0,0"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        Click="BrowseKompasExe_Click">Обзор...</Button>
+            </Grid>
+
+            <CheckBox x:Name="AutoStartCheck" Margin="0,16,0,0"
+                      Content="Автоматически запускать КОМПАС, если он не запущен" />
+            <CheckBox x:Name="MakeVisibleCheck" Margin="0,8,0,0"
+                      Content="Показывать окно КОМПАС после запуска" />
+            <CheckBox x:Name="AutoRefreshCheck" Margin="0,8,0,0"
+                      Content="Автообновление при смене активного документа" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Style="{StaticResource MaterialDesignFlatButton}" Click="Cancel_Click" Margin="0,0,8,0">Отмена</Button>
+            <Button Style="{StaticResource MaterialDesignRaisedButton}" Click="Save_Click">Сохранить</Button>
+        </StackPanel>
+    </Grid>
+</Window>
